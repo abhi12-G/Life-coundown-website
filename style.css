@@ -1,0 +1,31 @@
+#Login{
+    color: blueviolet;
+    container: 5px;
+    background-color:skyblue;
+}
+#youtube{
+    background-position: center;
+    align-content: center;
+    background-color: darkorchid;
+    padding: 50px;
+    color: white;
+
+}
+#button.hover{
+    padding: 20px;
+    background-color: blueviolet;
+    animation: backwards;
+}
+#button{
+     padding: 20px;
+    background-color: blueviolet;
+    animation: backwards;
+
+}
+#nav{
+    background-color: tomato;
+    padding: 50px;
+    corner-end-end-shape: inherit;
+    align-items: center;
+    color: antiquewhite;
+}

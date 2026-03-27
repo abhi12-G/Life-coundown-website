@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If You Die Tomorrow</title>
+  <style>
+    /* Premium visual system tuned for a dramatic, startup-like landing page. */
+    :root{--bg:#060606;--bg2:#110708;--panel:rgba(255,255,255,.06);--panel-2:rgba(255,255,255,.04);--stroke:rgba(255,255,255,.11);--text:#f8f2ef;--muted:#baaea8;--red:#ff4d43;--red-2:#ff918b;--red-3:#7a0e12;--white:#fff;--shadow:0 30px 90px rgba(0,0,0,.45)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:"Segoe UI Variable Display","Segoe UI","Bahnschrift","Arial Nova",Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 15%,rgba(255,77,67,.18),transparent 26%),radial-gradient(circle at 80% 20%,rgba(255,255,255,.06),transparent 20%),radial-gradient(circle at 50% 120%,rgba(255,77,67,.16),transparent 35%),linear-gradient(180deg,#070707,#040404 45%,#080303 100%);overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2}body:before{background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 20%,transparent 70%,rgba(255,255,255,.03)),repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 120px);mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 90%)}body:after{background:radial-gradient(circle at top,rgba(255,77,67,.12),transparent 38%)}
+    .particles,.particles span{position:fixed;inset:0;pointer-events:none}.particles{overflow:hidden;z-index:-1}.particles span{inset:auto;bottom:-10vh;width:.48rem;height:.48rem;border-radius:50%;background:radial-gradient(circle,rgba(255,118,109,.95),rgba(255,118,109,0));animation:float linear infinite}
+    @keyframes float{from{transform:translate3d(0,0,0) scale(.6);opacity:0}20%{opacity:.38}to{transform:translate3d(var(--dx),-115vh,0) scale(1.5);opacity:0}}
+    @keyframes fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5);opacity:.48}}
+    @keyframes shine{from{transform:translateX(-140%)}to{transform:translateX(180%)}}
+    .shell{width:min(calc(100% - 1.2rem),1200px);margin:auto;padding:1rem 0 3rem}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem .9rem;margin-bottom:1rem;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:800;letter-spacing:-.03em}.brand-mark{width:2rem;height:2rem;border-radius:14px;background:linear-gradient(135deg,var(--red),#6b090f);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(255,77,67,.25);display:grid;place-items:center;font-size:.8rem}
+    .nav-note{color:var(--muted);font-size:.92rem}.nav-note strong{color:var(--white)}
+    .hero{position:relative;min-height:calc(100vh - 90px);display:grid;align-items:center}.hero-grid{display:grid;gap:1.15rem}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;width:max-content;padding:.6rem .95rem;border:1px solid rgba(255,77,67,.22);border-radius:999px;background:rgba(255,77,67,.08);color:var(--red-2);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(255,77,67,.8);animation:pulse 1.8s infinite}
+    h1{margin:.15rem 0 0;font-size:clamp(3.6rem,11vw,8rem);line-height:.88;font-weight:900;letter-spacing:-.08em;max-width:10ch;text-transform:uppercase}
+    .headline-cut{display:block;color:rgba(255,255,255,.72);font-weight:700}
+    .lead{max-width:58ch;margin:0;color:var(--muted);font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.85}.lead strong{color:var(--text)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+    .jump{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:0 1.3rem;border-radius:999px;font-weight:800;text-decoration:none;transition:.2s}
+    .jump-primary{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--red),#a20b14);color:var(--white);box-shadow:0 16px 34px rgba(178,7,16,.28)}
+    .jump-primary:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.24),transparent);transform:translateX(-140%);animation:shine 4.5s linear infinite}
+    .jump-secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--text)}
+    .trust{display:grid;gap:.8rem;margin-top:.6rem}.trust-row,.stats-row,.grid,.results,.impacts,.fields,form{display:grid;gap:1rem}
+    .trust-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pill,.stat,.panel,.quote,.clock,.impact,.tile,.result-hero{position:relative;overflow:hidden;border:1px solid var(--stroke);background:linear-gradient(180deg,var(--panel),var(--panel-2));backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+    .pill,.stat,.tile,.quote,.clock,.impact,.result-hero,.panel{border-radius:28px}
+    .pill,.stat{padding:1rem 1.05rem}.pill strong,.stat strong{display:block;font-size:1.35rem;letter-spacing:-.04em}.pill span,.stat span{display:block;margin-top:.35rem;color:var(--muted);line-height:1.5}
+    .spotlight{background:linear-gradient(180deg,rgba(255,77,67,.14),rgba(255,255,255,.03));border-color:rgba(255,77,67,.18)}
+    .grid{margin-top:.35rem}
+    .panel{padding:1.35rem}.panel:after,.result-hero:after,.pill:after,.stat:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.05),transparent 45%);pointer-events:none}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .kicker{margin:0 0 .35rem;color:var(--red-2);font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h2{margin:0;font-size:1.45rem;letter-spacing:-.04em}.sub{margin:.4rem 0 0;color:var(--muted);line-height:1.65}
+    .ghost-chip{padding:.55rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);font-size:.82rem;color:var(--muted);white-space:nowrap}
+    label{display:grid;gap:.5rem;font-size:.92rem;font-weight:700}input,textarea{width:100%;padding:1rem 1.05rem;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.26);color:var(--text);font:inherit;transition:.18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,.32)}input:focus,textarea:focus{outline:none;border-color:rgba(255,77,67,.75);background:rgba(255,255,255,.05);transform:translateY(-1px);box-shadow:0 0 0 4px rgba(255,77,67,.08)}textarea{min-height:132px;resize:vertical}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem}button{border:0;border-radius:999px;padding:1rem 1.28rem;font:inherit;font-weight:800;cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px)}.primary{color:#fff;background:linear-gradient(135deg,var(--red),#ab0b14);box-shadow:0 16px 34px rgba(178,7,16,.28)}.secondary{color:var(--text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+    .results{display:none;animation:fade .75s ease both}.results.active{display:grid}
+    .result-hero{padding:1.1rem;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03)),radial-gradient(circle at top,rgba(255,77,67,.16),transparent 70%)}
+    .result-mini{color:var(--red-2);font-size:.8rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin-bottom:.65rem}
+    .big{margin:0;font-size:clamp(2.9rem,8vw,5.8rem);line-height:.9;font-weight:900;letter-spacing:-.08em}.big span{color:var(--red);text-shadow:0 0 34px rgba(255,77,67,.22)}
+    .story{margin:.9rem 0 0;color:var(--muted);line-height:1.7;max-width:45ch}.meter{margin-top:1rem;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#5d060a,var(--red));transition:1.2s cubic-bezier(.2,1,.3,1)}
+    .stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:1rem;background:rgba(255,255,255,.05);min-height:120px}.num{display:block;font-size:clamp(1.4rem,4vw,2.3rem);font-weight:900;letter-spacing:-.06em}.lab{display:block;margin-top:.35rem;color:var(--muted);line-height:1.45}
+    .impact{padding:1rem 1.1rem;border-left:3px solid var(--red);border-radius:0 20px 20px 0;background:rgba(255,255,255,.045);line-height:1.65}
+    .quote{padding:1rem 1.1rem;background:linear-gradient(180deg,rgba(255,77,67,.14),rgba(255,255,255,.03));border-color:rgba(255,77,67,.2)}.quote p,.quote cite{margin:0}.quote p{line-height:1.8}.quote cite{display:block;margin-top:.65rem;color:var(--muted);font-style:normal}
+    .clock{display:grid;gap:.5rem;padding:1rem;background:rgba(0,0,0,.25)}.time{font-size:clamp(1.45rem,4vw,2rem);font-weight:900;letter-spacing:-.05em;color:var(--red-2)}
+    .note,.foot{color:var(--muted);line-height:1.6}.foot{margin:1.25rem 0 0;text-align:center;font-size:.86rem;color:rgba(255,255,255,.48)}
+    .hide{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(min-width:780px){.hero-grid{gap:1.4rem}.grid{grid-template-columns:minmax(340px,.92fr) minmax(380px,1.08fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.trust{grid-template-columns:1.15fr .85fr}.trust-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:779px){.nav{border-radius:24px;align-items:flex-start;flex-direction:column}.stats-row,.trust-row{grid-template-columns:1fr}.hero{min-height:auto;padding-top:1rem}}
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <main class="shell">
+    <nav class="nav" aria-label="Site">
+      <div class="brand"><span class="brand-mark">24</span><span>If You Die Tomorrow</span></div>
+      <div class="nav-note">Not a health app. <strong>A wake-up call.</strong></div>
+    </nav>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-grid">
+        <span class="eyebrow">The viral mortality calculator</span>
+        <h1 id="title">If You Die <span class="headline-cut">Tomorrow</span></h1>
+        <p class="lead">A dramatic little web experience for the plans people keep postponing. Put in your age, your dream, and see your remaining days turned into a startup-style dashboard of urgency, regret, and momentum. <strong>Built to hit hard and get shared.</strong></p>
+        <div class="hero-actions">
+          <a class="jump jump-primary" href="#calculator">Run the calculator</a>
+          <a class="jump jump-secondary" href="#results">See the result experience</a>
+        </div>
+
+        <div class="trust">
+          <div class="trust-row">
+            <article class="pill spotlight"><strong>Shock-first design</strong><span>Big editorial type, glowing gradients, and high-contrast storytelling.</span></article>
+            <article class="pill"><strong>Built to share</strong><span>Generates a bold image card for stories, posts, and screenshots.</span></article>
+          </div>
+          <article class="stat">
+            <strong>Every normal day feels expensive.</strong>
+            <span>This landing page is designed like a product launch, but the product is your remaining time.</span>
+          </article>
+        </div>
+
+        <div class="grid">
+          <section class="panel" id="calculator">
+            <div class="card-top">
+              <div>
+                <p class="kicker">Interactive demo</p>
+                <h2>Calculate Your Clock</h2>
+                <p class="sub">Startup-landing polish on the outside. Brutal arithmetic underneath.</p>
+              </div>
+              <span class="ghost-chip">1 minute to reality</span>
+            </div>
+
+            <form id="lifeForm">
+              <div class="fields">
+                <label for="name">Name<input id="name" name="name" type="text" placeholder="Optional"></label>
+                <label for="age">Age<input id="age" name="age" type="number" min="1" max="120" required placeholder="e.g. 28"></label>
+                <label for="lifespan">Expected lifespan<input id="lifespan" name="lifespan" type="number" min="1" max="130" value="75" required></label>
+                <label for="dreams">Dreams / goals<textarea id="dreams" name="dreams" placeholder="Write the thing you keep promising yourself you'll start..."></textarea></label>
+              </div>
+              <div class="actions">
+                <button class="primary" type="submit">Show Me The Number</button>
+                <button class="secondary" type="reset">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="results" id="results" aria-live="polite">
+            <div class="result-hero">
+              <div class="result-mini">Estimated remaining time</div>
+              <h2 class="big" id="daysText">You have <span>0</span> days left</h2>
+              <p class="story" id="story">Every ordinary day still counts as one of the few days you have left.</p>
+              <div class="meter" aria-hidden="true"><div class="fill" id="fill"></div></div>
+            </div>
+
+            <div class="stats-row">
+              <article class="tile"><span class="num" id="weeks">0</span><span class="lab">weeks still on the table</span></article>
+              <article class="tile"><span class="num" id="months">0</span><span class="lab">months to reshape your story</span></article>
+              <article class="tile"><span class="num" id="weekends">0</span><span class="lab">weekends before the credits roll</span></article>
+            </div>
+
+            <div class="impacts" id="impacts"></div>
+
+            <aside class="quote"><p id="quoteText">"The days are long, but life is short when lived on repeat."</p><cite id="quoteAuthor">Unknown reminder</cite></aside>
+            <div class="clock"><strong>Today is already disappearing.</strong><span class="time" id="clock">23:59:59</span><span class="note">Time remaining until this day is gone.</span></div>
+
+            <div class="actions">
+              <button class="primary" type="button" id="shareBtn">Share Result</button>
+              <button class="secondary" type="button" id="restartBtn">Restart</button>
+            </div>
+            <p class="note" id="status">Share generates a bold image card you can save or send.</p>
+          </section>
+        </div>
+
+        <p class="foot">This experience is emotional by design, not a medical prediction. It is a mirror, not a prophecy.</p>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="shareCanvas" class="hide" width="1080" height="1350" aria-hidden="true"></canvas>
+
+  <script>
+    // Small quote pool for rotating emotional prompts.
+    const quotes=[
+      {text:"The cost of waiting is the life you could have already been living.",author:"Unknown reminder"},
+      {text:"A year from now, your excuses will feel smaller than your regret.",author:"Borrowed courage"},
+      {text:"You do not need more time. You need fewer distractions.",author:"Private truth"},
+      {text:"Most unfinished dreams die quietly inside very busy calendars.",author:"Hard observation"},
+      {text:"One brave day can interrupt years of drift.",author:"A better future"}
+    ];
+    const $=id=>document.getElementById(id),form=$("lifeForm"),results=$("results"),daysText=$("daysText"),story=$("story"),weeks=$("weeks"),months=$("months"),weekends=$("weekends"),impacts=$("impacts"),quoteText=$("quoteText"),quoteAuthor=$("quoteAuthor"),fill=$("fill"),clock=$("clock"),statusText=$("status"),canvas=$("shareCanvas");
+    let latest=null,quoteTimer=0;
+
+    // Ambient particles keep the page feeling alive without overwhelming the message.
+    function particleField(){for(let i=0;i<26;i+=1){const s=document.createElement("span");s.style.left=Math.random()*100+"%";s.style.animationDuration=10+Math.random()*14+"s";s.style.animationDelay=Math.random()*-15+"s";s.style.setProperty("--dx",(Math.random()*16-8).toFixed(2)+"vw");s.style.opacity=(.12+Math.random()*.28).toFixed(2);$("particles").appendChild(s)}}
+    function pickQuote(){return quotes[Math.floor(Math.random()*quotes.length)]}
+    function setQuote(force=false){const q=force?pickQuote():(latest&&latest.quote)||pickQuote();quoteText.textContent='"'+q.text+'"';quoteAuthor.textContent=q.author;if(latest)latest.quote=q}
+    function fmt(v){return new Intl.NumberFormat().format(Math.max(0,Math.round(v)))}
+    function count(el,end,dur){const start=performance.now();function step(now){const p=Math.min((now-start)/dur,1),e=1-Math.pow(1-p,3),v=end*e;el.textContent=fmt(v);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+    function wrap(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(" ");let line="";for(let i=0;i<words.length;i+=1){const test=line+words[i]+" ";if(ctx.measureText(test).width>maxWidth&&i>0){ctx.fillText(line.trim(),x,y);line=words[i]+" ";y+=lineHeight}else line=test}ctx.fillText(line.trim(),x,y);return y}
+    function countdown(){const n=new Date(),t=new Date(n);t.setHours(24,0,0,0);const d=t-n,h=String(Math.floor(d/36e5)).padStart(2,"0"),m=String(Math.floor(d%36e5/6e4)).padStart(2,"0"),s=String(Math.floor(d%6e4/1e3)).padStart(2,"0");clock.textContent=h+":"+m+":"+s}
+    function data(fd){
+      const name=fd.get("name").trim(),age=Number(fd.get("age")),lifespan=Number(fd.get("lifespan")),dreams=fd.get("dreams").trim();
+      if(!Number.isFinite(age)||!Number.isFinite(lifespan)||age<=0||lifespan<=0)throw new Error("Please enter valid numbers.");
+      const days=Math.max(0,Math.round((lifespan-age)*365)),weeksLeft=Math.floor(days/7),monthsLeft=Math.floor(days/30.44),weekendCount=weeksLeft,scrollDays=Math.round(days*.3),focusHours=days,sleepDays=Math.round(days/3),used=Math.min(100,Math.max(0,age/lifespan*100));
+      return{quote:pickQuote(),name,age,lifespan,dreams,days,weeksLeft,monthsLeft,weekendCount,scrollDays,focusHours,sleepDays,used,person:name||"You",goal:dreams||"the thing you keep delaying"};
+    }
+    function impactCards(d){
+      const items=[
+        "You may waste about "+fmt(d.scrollDays)+" days scrolling if you live this out on autopilot.",
+        "You have only about "+fmt(d.weekendCount)+" weekends left to become someone future-you would admire.",
+        "If you protect just 1 focused hour a day, you still have "+fmt(d.focusHours)+" hours to build "+d.goal+".",
+        "Roughly "+fmt(d.sleepDays)+" of those days will be spent asleep. What will the waking ones mean?"
+      ];
+      impacts.innerHTML="";
+      items.forEach(text=>{const p=document.createElement("p");p.className="impact";p.textContent=text;impacts.appendChild(p)});
+    }
+    function show(d){
+      latest=d;results.classList.add("active");daysText.innerHTML=d.person+", you have <span>0</span> days left";story.textContent=d.dreams?"If "+d.goal+" matters, the clock is already spending itself whether you start or not.":"Even without a named dream, your remaining days are still being spent one decision at a time.";
+      count(daysText.querySelector("span"),d.days,1800);count(weeks,d.weeksLeft,1600);count(months,d.monthsLeft,1700);count(weekends,d.weekendCount,1500);impactCards(d);setQuote(true);requestAnimationFrame(()=>fill.style.width=d.used.toFixed(2)+"%");results.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+    // Draw a self-contained share card so the result can be downloaded or shared without external libraries.
+    async function share(){
+      if(!latest)return;statusText.textContent="Building your share card...";
+      const c=canvas,g=c.getContext("2d"),grad=g.createLinearGradient(0,0,c.width,c.height);grad.addColorStop(0,"#0b0b0b");grad.addColorStop(.55,"#160607");grad.addColorStop(1,"#260405");g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);
+      g.fillStyle="rgba(255,255,255,.04)";g.beginPath();g.arc(860,220,260,0,Math.PI*2);g.fill();g.beginPath();g.arc(180,1120,230,0,Math.PI*2);g.fill();g.strokeStyle="rgba(255,255,255,.08)";g.lineWidth=2;g.strokeRect(56,56,968,1238);
+      g.fillStyle="#ff665d";g.font="700 36px Segoe UI";g.fillText("IF YOU DIE TOMORROW",100,140);g.fillStyle="#f7f2ef";g.font="900 110px Segoe UI";g.fillText(fmt(latest.days),100,340);g.font="800 54px Segoe UI";g.fillText("days left",100,420);
+      g.fillStyle="rgba(247,242,239,.74)";g.font="500 34px Segoe UI";g.fillText(fmt(latest.weeksLeft)+" weeks",100,515);g.fillText(fmt(latest.monthsLeft)+" months",100,565);g.fillText(fmt(latest.weekendCount)+" weekends",100,615);
+      g.fillStyle="#fff";g.font="700 42px Segoe UI";g.fillText(latest.dreams?"The postponed dream:":"The quiet warning:",100,730);g.fillStyle="rgba(255,255,255,.8)";g.font="500 36px Segoe UI";
+      let y=wrap(g,latest.dreams?latest.goal:"Time still disappears even when you do not decide.",100,790,860,48)+110;g.fillStyle="#ff8d87";g.font="700 34px Segoe UI";y=wrap(g,latest.quote.text,100,y,860,44);g.fillStyle="rgba(255,255,255,.62)";g.font="500 28px Segoe UI";g.fillText(latest.quote.author,100,y+60);g.fillStyle="#f7f2ef";g.font="700 28px Segoe UI";g.fillText("if-you-die-tomorrow",100,1220);
+      try{
+        const blob=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!blob)throw new Error("Share image could not be created.");
+        const file=new File([blob],"if-you-die-tomorrow.png",{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({title:"If You Die Tomorrow",text:"A brutal reminder of how fast life gets spent.",files:[file]});statusText.textContent="Share sheet opened. Make it count.";return}
+        const a=document.createElement("a");const url=URL.createObjectURL(blob);a.href=url;a.download="if-you-die-tomorrow.png";a.click();URL.revokeObjectURL(url);statusText.textContent="Share is not supported here, so the card was downloaded instead.";
+      }catch(err){statusText.textContent=err.message||"Something blocked the share card."}
+    }
+    form.addEventListener("submit",e=>{e.preventDefault();try{show(data(new FormData(form)));statusText.textContent="Share generates a bold image card you can save or send."}catch(err){statusText.textContent=err.message||"Please check your inputs and try again."}});
+    form.addEventListener("reset",()=>{results.classList.remove("active");fill.style.width="0%";latest=null;statusText.textContent="Share generates a bold image card you can save or send."});
+    $("restartBtn").addEventListener("click",()=>{form.reset();results.classList.remove("active");fill.style.width="0%";latest=null;window.scrollTo({top:0,behavior:"smooth"});$("name").focus()});
+    $("shareBtn").addEventListener("click",share);
+    particleField();setQuote(true);countdown();setInterval(countdown,1000);quoteTimer=setInterval(()=>{if(!latest)setQuote(true)},5000);addEventListener("beforeunload",()=>clearInterval(quoteTimer));
+  </script>
+</body>
+</html>
